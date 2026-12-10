@@ -3,7 +3,7 @@ from langchain_groq import ChatGroq
 from core.config import GROQ_API_KEY
 from state.travel_state import TravelState
 
-llm = ChatGroq(model="llama-3.3-70b-versatile", api_key=GROQ_API_KEY)
+llm = ChatGroq(model="openai/gpt-oss-120b", api_key=GROQ_API_KEY)
 
 def final_agent(state: TravelState):
     prompt = f"""
