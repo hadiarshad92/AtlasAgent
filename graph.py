@@ -42,5 +42,8 @@ def run_travel_agent(user_input: str, thread_id: str | None = None):
     return {
         "thread_id": thread_id,
         "answer": result["messages"][-1].content,
+        "flight_results": result.get("flight_results", ""),
+        "hotel_results": result.get("hotel_results", ""),
+        "itinerary": result.get("itinerary", ""),
         "llm_calls": result.get("llm_calls", 0)
     }
