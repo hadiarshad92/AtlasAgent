@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AtlasAgent — Travel, Thoughtfully Planned</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="brand">
+        <span class="brand-icon">✳</span>
+        atlasagent<span class="brand-ai">.</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#planner">Plan a trip</a>
+        <a href="#features">How it works</a>
+        <span class="nav-status">
+          <span class="status-dot"></span>
+          All systems operational
+        </span>
+      </div>
+    </nav>
+
+    <main class="app-container">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow"> INTELLIGENT TRAVEL PLANNING </span>
+
+          <h1>
+            Less planning.<br />
+            <em>More discovering.</em>
+          </h1>
+
+          <p>
+            From your first flight search to your final sightseeing stop, bring
+            your entire journey together in one place.
+          </p>
+
+          <a href="#planner" class="hero-link">
+            Start planning <span>↗</span>
+          </a>
+        </div>
+
+        <div class="hero-image">
+          <div class="image-label">
+            <span>✈</span>
+            YOUR NEXT ADVENTURE
+          </div>
+        </div>
+      </section>
+
+      <section class="planner-section" id="planner">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">LET'S GET YOU THERE</span>
+            <h2>Where are we going?</h2>
+            <p>Give us the details. We'll put the pieces together.</p>
+          </div>
+
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Ready to plan
+          </div>
+        </div>
+
+        <div class="planner-card">
+          <label for="userInput"> TELL US ABOUT YOUR TRIP </label>
+
+          <textarea
+            id="userInput"
+            placeholder="I'd love to spend 7 days exploring Japan. I'm travelling from Karachi, my budget is around PKR 200,000, and I'd love to experience local food and culture..."
+          ></textarea>
+
+          <div class="planner-bottom">
+            <span class="input-hint">
+              Be as specific or imaginative as you like.
+            </span>
+
+            <button id="sendBtn" onclick="sendMessage()">
+              <span id="btnText">Build my itinerary ↗</span>
+              <span id="btnLoader" class="loader hidden"></span>
+            </button>
+          </div>
+
+          <div class="quick-prompts">
+            <span class="suggestion-label">QUICK START</span>
+
+            <button
+              onclick="
+                setPrompt(
+                  'Plan a complete 7 days Japan trip from Pakistan including flights, hotels and sightseeing under 2 lakhs.',
+                )
+              "
+            >
+              🇯🇵 Japan
+            </button>
+
+            <button
+              onclick="
+                setPrompt(
+                  'Plan a 5 days Dubai trip from Karachi with flights, hotels and sightseeing.',
+                )
+              "
+            >
+              🇦🇪 Dubai
+            </button>
+
+            <button
+              onclick="
+                setPrompt(
+                  'Plan a 7 days Thailand trip from Pakistan with budget hotels and sightseeing.',
+                )
+              "
+            >
+              🇹🇭 Thailand
+            </button>
+
+            <button onclick="setPrompt('Give me all country flight info.')">
+              ✈ Global flights
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section" id="features">
+        <div class="features-heading">
+          <span class="eyebrow">EVERYTHING IN ONE JOURNEY</span>
+          <h2>From takeoff to touchdown.</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-item">
+            <span class="feature-icon">✈</span>
+            <h3>Find your flight</h3>
+            <p>Explore flight options and compare your travel possibilities.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-icon">⌂</span>
+            <h3>Find your stay</h3>
+            <p>Discover accommodation options that match your budget.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-icon">◎</span>
+            <h3>Explore more</h3>
+            <p>Discover attractions, experiences and places worth visiting.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-icon">↗</span>
+            <h3>Get your itinerary</h3>
+            <p>Bring everything together into one organised travel plan.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="resultSection" class="result-section hidden">
+        <div class="result-header">
+          <div>
+            <span class="eyebrow">YOUR JOURNEY, ORGANIZED</span>
+            <h2>Your travel itinerary.</h2>
+            <p id="threadInfo">Trip reference: -</p>
+          </div>
+
+          <div class="result-actions">
+            <button class="copy-btn" onclick="copyResult()">
+              Copy itinerary
+            </button>
+
+            <button class="download-btn" onclick="downloadPDF()">
+              ↓ Download PDF
+            </button>
+          </div>
+        </div>
+
+        <div id="pdfContent" class="pdf-content">
+          <h1 class="pdf-title">Your AtlasAgent Travel Plan</h1>
+          <div id="resultBox" class="result-box"></div>
+        </div>
+      </section>
+
+      <section id="errorBox" class="error-box hidden"></section>
+    </main>
+
+    <footer>
+      <a href="/" class="brand footer-brand">atlasagent.</a>
+      <p>Thoughtful travel planning, powered by intelligent agents.</p>
+      <span>FASTAPI · LANGGRAPH · GROQ · TAVILY · AVIATIONSTACK</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/static/script.js"></script>
+  </body>
+</html>
