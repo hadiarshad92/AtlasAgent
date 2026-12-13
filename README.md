@@ -6,7 +6,7 @@
 [![Groq](https://img.shields.io/badge/LLM-Groq%20gpt--oss--120b-F55036)](https://groq.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Checkpointer-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 
-**AtlasAgent** is a stateful, multi-agent AI travel planning application built with **LangGraph**, **FastAPI**, **Groq**, and **PostgreSQL**. Given a natural-language travel request, it orchestrates specialized agents to gather live flight data, search for accommodation options, construct a day-by-day itinerary, and assemble a formatted travel plan with budget estimates and recommendations.
+**AtlasAgent** is a stateful, agentic AI travel planning application built with **LangGraph**, **FastAPI**, **Groq**, and **PostgreSQL**. Given a natural-language travel request, it orchestrates specialized pipeline nodes to gather live flight data, search for accommodation options, construct a day-by-day itinerary, and assemble a formatted travel plan with budget estimates and recommendations.
 
 It includes both a **standard synchronous pipeline** (direct REST/SDK tool calls) and an **asynchronous Model Context Protocol (MCP) pipeline** (`langchain-mcp-adapters`), alongside a responsive web UI with Markdown rendering and one-click PDF export.
 
@@ -32,7 +32,7 @@ It includes both a **standard synchronous pipeline** (direct REST/SDK tool calls
 
 ## Features
 
-- **Multi-Agent LangGraph Workflow**: Sequential `StateGraph` pipeline (`flight_agent` → `hotel_agent` → `itinerary_agent` → `final_agent`) sharing a typed `TravelState`.
+- **Sequential LangGraph Workflow**: Deterministic `StateGraph` pipeline (`flight_agent` → `hotel_agent` → `itinerary_agent` → `final_agent`) sharing a typed `TravelState`.
 - **Dual Tooling Modes (Direct & MCP)**:
   - **Standard Mode** (`graph.py`, `app.py`): Uses direct `requests` calls to AviationStack and `TavilyClient` for web search.
   - **MCP Mode** (`graph_mcp.py`, `core/mcp_client.py`): Uses `MultiServerMCPClient` to connect to Tavily (`streamable_http`) and `aviationstack-mcp` (`stdio` via `uvx`), paired with LLM-based destination extraction (`tools/destination_helper.py`).
@@ -52,7 +52,7 @@ flowchart TD
     User([Web UI / API Client]) -->|POST /api/travel| API[FastAPI Server]
     API -->|invoke / ainvoke with thread_id| Graph[LangGraph StateGraph]
 
-    subgraph Workflow ["Multi-Agent Pipeline (TravelState)"]
+    subgraph Workflow ["Agentic Travel Pipeline (TravelState)"]
         direction TB
         S((START)) --> FA[flight_agent]
         FA -->|flight_results| HA[hotel_agent]
@@ -262,7 +262,7 @@ Health check endpoint.
 ```
 
 ### `POST /api/travel`
-Runs the multi-agent travel planning workflow for a user prompt.
+Runs the agentic travel planning workflow for a user prompt.
 
 **Request Body:**
 ```json
