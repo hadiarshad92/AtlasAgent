@@ -24,4 +24,6 @@ dependencies = [
     "requests==2.34.2",
     "tavily-python==0.7.24",
     "uvicorn==0.48.0",
+    "langchain-mcp-adapters==0.3.0",
+    "nest_asyncio==1.6.0",
 ]
